@@ -148,8 +148,8 @@ const PLATFORMS = [
    pay:"", payNote:"", chips:["Estudiantes","Programación","100% remoto"], url:"https://experts.afterquery.com/invite/96EC8478"},
   {name:"Turing", desc:"Vacantes remotas para entrenar y evaluar modelos: Python, SQL, Java, JavaScript, ciencia de datos y revisión de código.",
    pay:"", payNote:"", chips:["Python","SQL / JSON","Revisión de código"], url:"https://work.turing.com/r/q09J2zDr8Z"},
-  {name:"Meridial", desc:"Marketplace de proyectos de evaluación de IA. Para perfiles técnicos tiene el rol Technical Task Auditor.",
-   pay:"USD 60/h", payNote:"anunciado (Technical Task Auditor)", chips:["Programación","Auditoría de tareas","Varios proyectos"], url:""},
+  {name:"Meridial", desc:"Marketplace de proyectos de evaluación de IA. Ahora busca expertos en análisis geoespacial (SIG, datos espaciales).",
+   pay:"USD 40/h", payNote:"anunciado (Geospatial Research and Analysis Expert)", chips:["Geoespacial","Análisis de datos","Varios proyectos"], url:"https://marketplace.inv.tech/invi/opportunity/oppo_invi_Mm5GXZZ2rMNk5PpHQTP2oK?ref=S5ljKUid&utm_medium=referral"},
   {name:"Alignerr", desc:"Proyectos de entrenamiento de IA por áreas de conocimiento, incluida programación.",
    pay:"USD 70–90/h", payNote:"anunciado (proyecto de código)", chips:["Programación","Por áreas","Pago por hora"], url:"", soon:true},
   {name:"micro1", desc:"Red de talento para proyectos de IA. Postulas y haces una entrevista con IA desde tu casa.",
@@ -420,7 +420,7 @@ const JOBS = [
 "u": "https://jobs.micro1.ai/post/e4103061-f0e7-49a2-8fb2-e1a81e762cd0?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
 }
 ];
-const EXTRA = [{p:"AfterQuery",t:"Expert Network (estudiantes y programadores)",u:"https://experts.afterquery.com/invite/96EC8478"},{p:"Sovrano",t:"Evaluadores expertos de IA",u:PLATFORMS.find(x=>x.name==="Sovrano").url}];
+const EXTRA = [{p:"Meridial",t:"Geospatial Research and Analysis Expert",pay:"USD 40/h",u:"https://marketplace.inv.tech/invi/opportunity/oppo_invi_Mm5GXZZ2rMNk5PpHQTP2oK?ref=S5ljKUid&utm_medium=referral"},{p:"AfterQuery",t:"Expert Network (estudiantes y programadores)",u:"https://experts.afterquery.com/invite/96EC8478"},{p:"Sovrano",t:"Evaluadores expertos de IA",u:PLATFORMS.find(x=>x.name==="Sovrano").url}];
 const ALLJ=JOBS.concat(EXTRA); const tabs=document.getElementById('tabs'), jl=document.getElementById('jobs');
 document.getElementById('jcount').textContent='('+ALLJ.length+')';
 function showJ(f){jl.innerHTML=ALLJ.filter(j=>f==='Todas'||j.p===f).map(j=>`<a class="job" href="${j.u}" target="_blank" rel="noopener sponsored"><span class="who">${j.p}</span><b>${j.t}</b><span class="row"><span>${j.pay?j.pay+' · anunciado':'Remoto'}</span><span class="go">Aplicar →</span></span></a>`).join('');
