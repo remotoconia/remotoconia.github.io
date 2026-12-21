@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remoto con IA · Plataformas para trabajar entrenando IA desde LATAM</title>
+<meta name="description" content="Plataformas que aceptan gente de Latinoamérica para trabajar de forma remota entrenando y evaluando inteligencia artificial.">
+<meta property="og:title" content="Remoto con IA">
+<meta property="og:description" content="Trabaja remoto entrenando IA desde LATAM: las plataformas que probé y cómo aplicar.">
+<style>
+  :root{--bg:#0d1021;--card:#141936;--card2:#181e40;--line:#2a3160;--teal:#5eead4;--yellow:#facc15;--text:#eef1ff;--muted:#a5b0d6}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.5;
+    background-image:radial-gradient(700px 500px at 50% -120px,#5eead42e,transparent 70%),
+      radial-gradient(600px 600px at 110% 60%,#3a2a8a33,transparent 70%)}
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 40px}
+  header{text-align:center;padding:26px 0 8px}
+  .brand{display:inline-flex;align-items:center;gap:12px;font-size:30px;font-weight:800;letter-spacing:-.5px}
+  .brand svg{width:34px;height:34px}
+  .tag{color:var(--muted);font-size:17px;margin:10px auto 0;max-width:520px}
+  .hero{margin:26px auto 0;max-width:720px;background:linear-gradient(180deg,#18204a,#141936);
+    border:1px solid var(--line);border-radius:18px;padding:22px 20px;text-align:center}
+  .hero h1{font-size:26px;line-height:1.2;margin:0 0 10px;letter-spacing:-.4px}
+  .hero h1 span{color:var(--teal)}
+  .hero p{margin:0 0 18px;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--yellow);color:#111;
+    font-weight:800;text-decoration:none;border-radius:12px;padding:12px 18px;font-size:15px;border:0;cursor:pointer;
+    transition:transform .15s,box-shadow .15s;box-shadow:0 6px 20px #facc1530}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px #facc1550}
+  .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none;cursor:default}
+  h2{font-size:20px;margin:34px 0 14px}
+  h2 small{color:var(--muted);font-weight:500;font-size:15px}
+  .steps{display:grid;grid-template-columns:1fr;gap:10px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}
+  .step b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#0d1021;display:grid;place-items:center}
+  .step p{margin:3px 0 0;color:var(--muted);font-size:15px}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;
+    transition:border-color .2s}
+  .card:hover{border-color:#5eead480}
+  .card.top{border-color:#facc1580;background:linear-gradient(180deg,#1c2148,#141936)}
+  .card h3{margin:0;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#facc1522;color:var(--yellow);border:1px solid #facc1555}
+  .badge.t{background:#5eead41c;color:var(--teal);border-color:#5eead455}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .pay{color:var(--text);font-weight:700;font-size:15px}
+  .pay small{color:var(--muted);font-weight:400}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);color:#cfd6f5}
+  .card .btn{align-self:flex-start;margin-top:4px}
+  .box{background:linear-gradient(180deg,#0f2a2e,#11213a);border:1px solid #5eead460;border-radius:16px;padding:18px 18px 8px;margin-top:34px}
+  .box h2{margin:0 0 10px}
+  .box ul{list-style:none;padding:0;margin:0}
+  .box li{padding:7px 0 7px 30px;position:relative;color:#d6dcf6;font-size:15px}
+  .box li:before{content:"✓";position:absolute;left:4px;top:6px;color:var(--teal);font-weight:900}
+  .wa{margin-top:18px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;
+    align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .wa b{font-size:16px}
+  .wa p{margin:2px 0 0;color:var(--muted);font-size:14px}
+  footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+  footer p{margin:6px auto;max-width:640px}
+  @media(min-width:760px){
+    .grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .hero h1{font-size:34px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/>
+      <path d="M6 6.5 9.6 10M18 6.5 14.4 10M6 17.5 9.6 14M18 17.5 14.4 14"/>
+    </svg>
+    Remoto con IA
+  </div>
+  <p class="tag">Trabajo remoto entrenando IA desde LATAM. Lo que me pasó, sin promesas.</p>
+</header>
+
+<section class="hero">
+  <h1>Trabaja desde casa <span>entrenando inteligencia artificial</span></h1>
+  <p>Las empresas de IA pagan a programadores, estudiantes y expertos de Latinoamérica para evaluar y mejorar sus modelos. Soy estudiante de ingeniería en Colombia y apliqué a más de 10 plataformas: aquí están las que aceptan gente de LATAM y cómo aplicar.</p>
+  <a class="btn" href="#plataformas">Ver plataformas ↓</a>
+</section>
+
+<h2>Cómo empezar</h2>
+<div class="steps">
+  <div class="step"><b>1</b><div><strong>Elige 3 o 4 plataformas</strong><p>Aplicar a varias a la vez multiplica tus oportunidades.</p></div></div>
+  <div class="step"><b>2</b><div><strong>Regístrate con tu CV</strong><p>Gratis. Usa el botón de cada tarjeta.</p></div></div>
+  <div class="step"><b>3</b><div><strong>Haz la prueba</strong><p>Cada plataforma evalúa tus habilidades. Mira los consejos abajo.</p></div></div>
+</div>
+
+<h2 id="plataformas">Plataformas que aceptan gente de LATAM <small>(7)</small></h2>
+<div class="grid" id="grid"></div>
+
+<section class="box">
+  <h2>Consejos para pasar las pruebas</h2>
+  <ul>
+    <li>Busca un rato tranquilo: varias pruebas se hacen con cámara.</li>
+    <li>Apaga la VPN y las extensiones del navegador antes de empezar.</li>
+    <li>Lee las instrucciones completas: es lo que más se evalúa.</li>
+    <li>Explica tu razonamiento con claridad, paso a paso.</li>
+    <li>Ten solo una cuenta por plataforma, con tus datos reales.</li>
+  </ul>
+</section>
+
+<div class="wa">
+  <div><b>Recibe avisos de proyectos nuevos</b><p>Canal de WhatsApp: te aviso cuando abran convocatorias.</p></div>
+  <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Unirme al canal</a>
+</div>
+
+<footer>
+  <p>Algunos enlaces son de referido: si te aceptan y trabajas, recibo un bono. A ti no te cuesta nada y nunca te voy a cobrar.</p>
+  <p>Las tarifas son las que anuncia cada plataforma y dependen del proyecto y tu perfil. No soy parte de ninguna de estas empresas.</p>
+  <p>Remoto con IA · Guía independiente hecha en Colombia · @remotoconia</p>
+</footer>
+</div>
+
+<script>
+// ====== EDITA AQUÍ TUS ENLACES ======
+const WHATSAPP = "";   // enlace del Canal de WhatsApp
+const PLATFORMS = [
+  {name:"Mercor", top:true, desc:"Conecta expertos con proyectos de IA de grandes laboratorios. Muchas ofertas para programación, datos y áreas profesionales.",
+   pay:"USD 40–120/h", payNote:"anunciado según el rol", chips:["Programación","Datos","Expertos por área"], url:""},
+  {name:"AfterQuery", top:true, desc:"Proyectos de evaluación de código y razonamiento para laboratorios de IA. Tiene un programa para estudiantes de ingeniería.",
+   pay:"", payNote:"", chips:["Estudiantes","Programación","100% remoto"], url:"https://experts.afterquery.com/invite/96EC8478"},
+  {name:"Turing", desc:"Vacantes remotas para entrenar y evaluar modelos: Python, SQL, Java, JavaScript, ciencia de datos y revisión de código.",
+   pay:"", payNote:"", chips:["Python","SQL / JSON","Revisión de código"], url:""},
+  {name:"Meridial", desc:"Marketplace de proyectos de evaluación de IA. Para perfiles técnicos tiene el rol Technical Task Auditor.",
+   pay:"USD 60/h", payNote:"anunciado (Technical Task Auditor)", chips:["Programación","Auditoría de tareas","Varios proyectos"], url:""},
+  {name:"Alignerr", desc:"Proyectos de entrenamiento de IA por áreas de conocimiento, incluida programación.",
+   pay:"USD 70–90/h", payNote:"anunciado (proyecto de código)", chips:["Programación","Por áreas","Pago por hora"], url:"", soon:true},
+  {name:"micro1", desc:"Red de talento para proyectos de IA. Postulas y haces una entrevista con IA desde tu casa.",
+   pay:"", payNote:"", chips:["Programación","Matemáticas","Entrevista con IA"], url:""},
+  {name:"Sovrano", desc:"Plataforma europea de evaluación humana para IA que busca expertos en software y otras áreas.",
+   pay:"", payNote:"", chips:["Software","Expertos","Remoto"], url:""},
+];
+// ====================================
+
+const grid=document.getElementById('grid');
+PLATFORMS.forEach(p=>{
+  const c=document.createElement('article'); c.className='card'+(p.top?' top':'');
+  const ready=p.url && !p.soon;
+  c.innerHTML=`<h3>${p.name}${p.top?'<span class="badge">Recomendada</span>':''}${p.soon?'<span class="badge t">Próximamente</span>':''}</h3>
+    <p>${p.desc}</p>
+    ${p.pay?`<div class="pay">${p.pay} <small>· ${p.payNote}</small></div>`:''}
+    <div class="chips">${p.chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+    ${ready?`<a class="btn" href="${p.url}" target="_blank" rel="noopener sponsored">Aplicar con mi enlace →</a>`
+           :`<span class="btn ghost">${p.soon?'Enlace muy pronto':'Enlace disponible pronto'}</span>`}`;
+  grid.appendChild(c);
+});
+const wa=document.getElementById('wa');
+if(WHATSAPP){wa.href=WHATSAPP}else{wa.closest('.wa').style.display='none'}
+</script>
+</body>
+</html>
