@@ -50,6 +50,17 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{font-size:12.5px;padding:4px 10px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);color:#cfd6f5}
   .card .btn{align-self:flex-start;margin-top:4px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .tab{font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#ffffff0d;color:#cfd6f5;cursor:pointer}
+  .tab.on{background:var(--teal);color:#0d1021;border-color:var(--teal)}
+  .jobs{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:760px){.jobs{grid-template-columns:1fr 1fr}}
+  .job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text);transition:border-color .2s}
+  .job:hover{border-color:#5eead480}
+  .job .who{font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.04em}
+  .job b{font-size:16px}
+  .job .row{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:14px}
+  .job .go{color:var(--yellow);font-weight:700;white-space:nowrap}
   .box{background:linear-gradient(180deg,#0f2a2e,#11213a);border:1px solid #5eead460;border-radius:16px;padding:18px 18px 8px;margin-top:34px}
   .box h2{margin:0 0 10px}
   .box ul{list-style:none;padding:0;margin:0}
@@ -97,6 +108,12 @@
 
 <h2 id="plataformas">Plataformas que aceptan gente de LATAM <small>(7)</small></h2>
 <div class="grid" id="grid"></div>
+
+
+<h2 id="vacantes">Vacantes abiertas <small id="jcount"></small></h2>
+<p class="lead" style="color:var(--muted);margin:-6px 0 14px">Aplica a varias a la vez: cada una es una oportunidad más de entrar.</p>
+<div class="tabs" id="tabs"></div>
+<div class="jobs" id="jobs"></div>
 
 <section class="box">
   <h2>Consejos para pasar las pruebas</h2>
@@ -154,6 +171,262 @@ PLATFORMS.forEach(p=>{
            :`<span class="btn ghost">${p.soon?'Enlace muy pronto':'Enlace disponible pronto'}</span>`}`;
   grid.appendChild(c);
 });
+
+const JOBS = [
+{
+"p": "Turing",
+"t": "Software Engineer",
+"pay": "",
+"u": "https://work.turing.com/r/q09J2zDr8Z"
+},
+{
+"p": "Turing",
+"t": "Senior Software Engineer – LLM Evaluation",
+"pay": "",
+"u": "https://work.turing.com/r/HoEOwWSUrV"
+},
+{
+"p": "Turing",
+"t": "Senior Software Engineer – LLM Evaluation & Repository Validation",
+"pay": "",
+"u": "https://work.turing.com/r/etRAr98zvM"
+},
+{
+"p": "Turing",
+"t": "Senior Software Engineer – Python (LLM Evaluation)",
+"pay": "",
+"u": "https://work.turing.com/r/blRKhdom8q"
+},
+{
+"p": "Turing",
+"t": "Senior Software Engineer – C# (LLM Evaluation)",
+"pay": "",
+"u": "https://work.turing.com/r/G3C2LekRnG"
+},
+{
+"p": "Turing",
+"t": "Senior Software Engineer – C++ (LLM Evaluation)",
+"pay": "",
+"u": "https://work.turing.com/r/Cgv-ukIaw5"
+},
+{
+"p": "Turing",
+"t": "Prompt & Verifier",
+"pay": "",
+"u": "https://work.turing.com/r/deyRIXGLRV"
+},
+{
+"p": "Turing",
+"t": "LLM Java Developer",
+"pay": "",
+"u": "https://work.turing.com/r/aXUpeYX9r1"
+},
+{
+"p": "Turing",
+"t": "LLM C/C++ Developer",
+"pay": "",
+"u": "https://work.turing.com/r/xluzjDYVn5"
+},
+{
+"p": "Turing",
+"t": "Senior Python Developer",
+"pay": "",
+"u": "https://work.turing.com/r/Mc_3NF7uRb"
+},
+{
+"p": "Turing",
+"t": "Dockerfile Data Validation Engineer",
+"pay": "",
+"u": "https://work.turing.com/r/wX7H7d35Zk"
+},
+{
+"p": "Turing",
+"t": "Remote Full Stack Developer",
+"pay": "",
+"u": "https://work.turing.com/r/kDM2FLp-hR"
+},
+{
+"p": "Turing",
+"t": "Python + Full-Stack (JS) Developer",
+"pay": "",
+"u": "https://work.turing.com/r/_eywoUA2Gx"
+},
+{
+"p": "Turing",
+"t": "JavaScript / TypeScript Full-Stack Developer",
+"pay": "",
+"u": "https://work.turing.com/r/dKDL9NXvXy"
+},
+{
+"p": "Turing",
+"t": "Data Scientist / Analyst",
+"pay": "",
+"u": "https://work.turing.com/r/Wsa8oDjYjH"
+},
+{
+"p": "Mercor",
+"t": "Senior Software Engineer, Backend (Node.js, TypeScript, Rust)",
+"pay": "USD 50–80/h",
+"u": "https://t.mercor.com/SeYpl"
+},
+{
+"p": "Mercor",
+"t": "Open Source Maintainer – Software Engineer",
+"pay": "USD 150/h",
+"u": "https://t.mercor.com/jbdVt"
+},
+{
+"p": "Mercor",
+"t": "Application Users – PyCharm on macOS (Code)",
+"pay": "USD 55–65/h",
+"u": "https://t.mercor.com/CWBXG"
+},
+{
+"p": "Mercor",
+"t": "Data Science Experts",
+"pay": "USD 120/h",
+"u": "https://t.mercor.com/oYcbFy"
+},
+{
+"p": "Mercor",
+"t": "Chemical Engineering Experts",
+"pay": "USD 105/h",
+"u": "https://t.mercor.com/eIAebo"
+},
+{
+"p": "Mercor",
+"t": "Investment Banking Experts",
+"pay": "USD 150/h",
+"u": "https://t.mercor.com/We2Nk6"
+},
+{
+"p": "Mercor",
+"t": "Litigation Experts",
+"pay": "USD 130/h",
+"u": "https://t.mercor.com/hSAyfh"
+},
+{
+"p": "Mercor",
+"t": "Public Health Experts",
+"pay": "USD 130/h",
+"u": "https://t.mercor.com/wEq1PW"
+},
+{
+"p": "Mercor",
+"t": "Higher Education Experts",
+"pay": "USD 130/h",
+"u": "https://t.mercor.com/dlRPr"
+},
+{
+"p": "Mercor",
+"t": "Insurance Experts",
+"pay": "USD 95/h",
+"u": "https://t.mercor.com/jNPAOY"
+},
+{
+"p": "Mercor",
+"t": "HR & Staffing Experts",
+"pay": "USD 100/h",
+"u": "https://t.mercor.com/LvzYDH"
+},
+{
+"p": "Mercor",
+"t": "Nutrition & Dietary Habits Annotator",
+"pay": "USD 70/h",
+"u": "https://t.mercor.com/IdxoxC"
+},
+{
+"p": "Mercor",
+"t": "Physical Therapist / Fitness Writer",
+"pay": "USD 70/h",
+"u": "https://t.mercor.com/u5l1FV"
+},
+{
+"p": "Mercor",
+"t": "Film & Video Craft Expert",
+"pay": "USD 70–100/h",
+"u": "https://t.mercor.com/uU7Yk"
+},
+{
+"p": "micro1",
+"t": "Junior Machine Learning Engineer",
+"pay": "USD 60–120/h",
+"u": "https://jobs.micro1.ai/post/7fc07dfa-1d0e-4795-b8b2-805d3d41a48a?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "ML Engineer",
+"pay": "USD 60–120/h",
+"u": "https://jobs.micro1.ai/post/cf351411-3ea6-400b-ae57-369d9b2884c5?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "Coding Author",
+"pay": "USD 50–70/h",
+"u": "https://jobs.micro1.ai/post/68b0ec9c-7b52-4675-b05b-2aef41f54ce3?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "Puzzle Solver (Coding)",
+"pay": "USD 60–120/h",
+"u": "https://jobs.micro1.ai/post/1fdcfc88-24fa-4378-9e5a-2ca0ac983f8e?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "Competitive Data Scientist (Kaggle)",
+"pay": "USD 60–120/h",
+"u": "https://jobs.micro1.ai/post/ef804d87-812e-4f58-ab40-768af005ae11?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "CUDA Engineering Expert",
+"pay": "USD 60–120/h",
+"u": "https://jobs.micro1.ai/post/76b0e621-b4f4-4fa4-bd7b-c4fe96f96610?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "AI Trainer (ML Engineering)",
+"pay": "USD 60–120/h",
+"u": "https://jobs.micro1.ai/post/1f738cfe-c245-4f5c-991e-eb3bedc55705?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "AI Trainer (Mathematics & Statistics)",
+"pay": "USD 60–120/h",
+"u": "https://jobs.micro1.ai/post/36e76ca9-8c78-4508-ad3a-817e9a12dfea?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "AI Trainer (Engineering Sciences)",
+"pay": "USD 60–120/h",
+"u": "https://jobs.micro1.ai/post/0e0727e3-482b-4c4a-a26e-ef8ade369688?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "AI Trainer (Physical Sciences)",
+"pay": "USD 60–120/h",
+"u": "https://jobs.micro1.ai/post/7d277cc0-9dff-4c17-b08e-2ae37a72c9c8?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "AI Trainer (Earth & Environmental Sciences)",
+"pay": "USD 60–120/h",
+"u": "https://jobs.micro1.ai/post/68fc2230-56cf-4d7f-a4d0-037b4515b01b?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+},
+{
+"p": "micro1",
+"t": "Generalist AI Trainer",
+"pay": "USD 21–45/h",
+"u": "https://jobs.micro1.ai/post/e4103061-f0e7-49a2-8fb2-e1a81e762cd0?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+}
+];
+const EXTRA = [{p:"AfterQuery",t:"Expert Network (estudiantes y programadores)",u:"https://experts.afterquery.com/invite/96EC8478"},{p:"Sovrano",t:"Evaluadores expertos de IA",u:PLATFORMS.find(x=>x.name==="Sovrano").url}];
+const ALLJ=JOBS.concat(EXTRA); const tabs=document.getElementById('tabs'), jl=document.getElementById('jobs');
+document.getElementById('jcount').textContent='('+ALLJ.length+')';
+function showJ(f){jl.innerHTML=ALLJ.filter(j=>f==='Todas'||j.p===f).map(j=>`<a class="job" href="${j.u}" target="_blank" rel="noopener sponsored"><span class="who">${j.p}</span><b>${j.t}</b><span class="row"><span>${j.pay?j.pay+' · anunciado':'Remoto'}</span><span class="go">Aplicar →</span></span></a>`).join('');
+ [...tabs.children].forEach(b=>b.classList.toggle('on',b.dataset.f===f));}
+['Todas',...new Set(ALLJ.map(j=>j.p))].forEach(f=>{const b=document.createElement('button');b.className='tab';b.dataset.f=f;b.textContent=f;b.onclick=()=>showJ(f);tabs.appendChild(b)});
+showJ('Todas');
 const wa=document.getElementById('wa');
 if(WHATSAPP){wa.href=WHATSAPP}else{wa.closest('.wa').style.display='none'}
 </script>
