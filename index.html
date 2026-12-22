@@ -29,6 +29,10 @@
     font-weight:800;text-decoration:none;border-radius:12px;padding:12px 18px;font-size:15px;border:0;cursor:pointer;
     transition:transform .15s,box-shadow .15s;box-shadow:0 6px 20px #facc1530}
   .btn:hover{transform:translateY(-1px);box-shadow:0 10px 28px #facc1550}
+  #vacantes,#plataformas{scroll-margin-top:16px}
+  .hero .req{margin:-2px 0 12px;font-weight:700;color:var(--yellow);font-size:15px}
+  .hero .alt{display:inline-block;margin-left:14px;color:var(--muted);font-size:14px}
+  .easy{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#facc1522;color:var(--yellow);border:1px solid #facc1555;align-self:flex-start}
   .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none;cursor:default}
   h2{font-size:20px;margin:34px 0 14px}
   h2 small{color:var(--muted);font-weight:500;font-size:15px}
@@ -78,6 +82,7 @@
     .hero h1{font-size:34px}
   }
 </style>
+<script data-goatcounter="https://remotoconia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -95,8 +100,10 @@
 
 <section class="hero">
   <h1>Trabaja desde casa <span>entrenando inteligencia artificial</span></h1>
+  <p class="req">Requiere inglés intermedio o avanzado. Es gratis aplicar.</p>
   <p>Las empresas de IA pagan a programadores, estudiantes y expertos de Latinoamérica para evaluar y mejorar sus modelos. Soy estudiante de ingeniería en Colombia y apliqué a más de 10 plataformas: aquí están las que aceptan gente de LATAM y cómo aplicar.</p>
-  <a class="btn" href="#plataformas">Ver plataformas ↓</a>
+  <a class="btn" id="ctaVac" href="#vacantes" data-gc="cta/ver-vacantes">Ver las 44 vacantes abiertas ↓</a>
+  <a class="alt" href="#plataformas">o ver las plataformas</a>
 </section>
 
 <h2>Cómo empezar</h2>
@@ -106,12 +113,12 @@
   <div class="step"><b>3</b><div><strong>Haz la prueba</strong><p>Cada plataforma evalúa tus habilidades. Mira los consejos abajo.</p></div></div>
 </div>
 
-<h2 id="plataformas">Plataformas que aceptan gente de LATAM <small>(7)</small></h2>
+<h2 id="plataformas">Plataformas <small>(7)</small></h2>
 <div class="grid" id="grid"></div>
 
 
 <h2 id="vacantes">Vacantes abiertas <small id="jcount"></small></h2>
-<p class="lead" style="color:var(--muted);margin:-6px 0 14px">Aplica a varias a la vez: cada una es una oportunidad más de entrar.</p>
+<p class="lead" style="color:var(--muted);margin:-6px 0 14px">Todas son en inglés. Las marcadas <b style="color:var(--yellow)">Ideal para empezar</b> tienen el perfil más general; igual hay prueba de entrada. Aplica a varias a la vez.</p>
 <div class="tabs" id="tabs"></div>
 <div class="jobs" id="jobs"></div>
 
@@ -148,17 +155,21 @@ const PLATFORMS = [
    pay:"", payNote:"", chips:["Estudiantes","Programación","100% remoto"], url:"https://experts.afterquery.com/invite/96EC8478"},
   {name:"Turing", desc:"Vacantes remotas para entrenar y evaluar modelos: Python, SQL, Java, JavaScript, ciencia de datos y revisión de código.",
    pay:"", payNote:"", chips:["Python","SQL / JSON","Revisión de código"], url:"https://work.turing.com/r/q09J2zDr8Z"},
-  {name:"Meridial", desc:"Marketplace de proyectos de evaluación de IA. Ahora busca expertos en análisis geoespacial (SIG, datos espaciales).",
-   pay:"USD 40/h", payNote:"anunciado (Geospatial Research and Analysis Expert)", chips:["Geoespacial","Análisis de datos","Varios proyectos"], url:"https://marketplace.inv.tech/invi/opportunity/oppo_invi_Mm5GXZZ2rMNk5PpHQTP2oK?ref=S5ljKUid&utm_medium=referral"},
+  {name:"Meridial", desc:"Marketplace de proyectos de evaluación de IA. Hoy su vacante abierta es solo para expertos en análisis geoespacial (SIG, datos espaciales).",
+   pay:"USD 40/h", payNote:"anunciado (Geospatial Research and Analysis Expert)", chips:["Solo análisis geoespacial","SIG","Datos espaciales"], url:"https://marketplace.inv.tech/invi/opportunity/oppo_invi_Mm5GXZZ2rMNk5PpHQTP2oK?ref=S5ljKUid&utm_medium=referral"},
   {name:"Alignerr", desc:"Proyectos de entrenamiento de IA por áreas de conocimiento, incluida programación.",
    pay:"USD 70–90/h", payNote:"anunciado (proyecto de código)", chips:["Programación","Por áreas","Pago por hora"], url:"", soon:true},
   {name:"micro1", desc:"Red de talento para proyectos de IA. Postulas y haces una entrevista con IA desde tu casa.",
    pay:"", payNote:"", chips:["Programación","Matemáticas","Entrevista con IA"], url:"https://refer.micro1.ai/referral/jobs?referralCode=bf198264-e203-4a6b-b617-67db4024a076&utm_source=referral&utm_medium=share&utm_campaign=job_referral"},
-  {name:"Sovrano", desc:"Plataforma europea de evaluación humana para IA que busca expertos en software y otras áreas.",
-   pay:"", payNote:"", chips:["Software","Expertos","Remoto"], url:"https://app.sovrano.ai/signup?utm_source=user&utm_medium=referral&utm_campaign=mainReferral&utm_content=v1&source=referral&referral_code=YHF4TQE5"},
+  {name:"Sovrano", desc:"Plataforma europea de evaluación humana para IA. Enfocada en expertos que viven en Europa: aplica solo si cumples ese requisito.",
+   pay:"", payNote:"", chips:["Enfocada en Europa","Software","Expertos"], url:"https://app.sovrano.ai/signup?utm_source=user&utm_medium=referral&utm_campaign=mainReferral&utm_content=v1&source=referral&referral_code=YHF4TQE5"},
 ];
 // ====================================
 
+function slug(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+// GoatCounter: cuenta cada clic en "Aplicar" como evento (no solo visitas)
+document.addEventListener('click',e=>{const a=e.target.closest('[data-gc]'); if(!a||!window.goatcounter||!window.goatcounter.count) return;
+  window.goatcounter.count({path:a.dataset.gc, title:a.textContent.trim().slice(0,80), event:true});});
 const grid=document.getElementById('grid');
 PLATFORMS.forEach(p=>{
   const c=document.createElement('article'); c.className='card'+(p.top?' top':'');
@@ -167,7 +178,7 @@ PLATFORMS.forEach(p=>{
     <p>${p.desc}</p>
     ${p.pay?`<div class="pay">${p.pay} <small>· ${p.payNote}</small></div>`:''}
     <div class="chips">${p.chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
-    ${ready?`<a class="btn" href="${p.url}" target="_blank" rel="noopener sponsored">Aplicar con mi enlace →</a>`
+    ${ready?`<a class="btn" href="${p.url}" target="_blank" rel="noopener sponsored" data-gc="aplicar/plataforma/${slug(p.name)}">Aplicar con mi enlace →</a>`
            :`<span class="btn ghost">${p.soon?'Enlace muy pronto':'Enlace disponible pronto'}</span>`}`;
   grid.appendChild(c);
 });
@@ -421,9 +432,11 @@ const JOBS = [
 }
 ];
 const EXTRA = [{p:"Meridial",t:"Geospatial Research and Analysis Expert",pay:"USD 40/h",u:"https://marketplace.inv.tech/invi/opportunity/oppo_invi_Mm5GXZZ2rMNk5PpHQTP2oK?ref=S5ljKUid&utm_medium=referral"},{p:"AfterQuery",t:"Expert Network (estudiantes y programadores)",u:"https://experts.afterquery.com/invite/96EC8478"},{p:"Sovrano",t:"Evaluadores expertos de IA",u:PLATFORMS.find(x=>x.name==="Sovrano").url}];
-const ALLJ=JOBS.concat(EXTRA); const tabs=document.getElementById('tabs'), jl=document.getElementById('jobs');
+const EASY=new Set(["AfterQuery|Expert Network (estudiantes y programadores)","micro1|Generalist AI Trainer","Turing|Prompt & Verifier"]);
+const ALLJ=JOBS.concat(EXTRA).map(j=>({...j,easy:EASY.has(j.p+'|'+j.t)})).sort((a,b)=>b.easy-a.easy); const tabs=document.getElementById('tabs'), jl=document.getElementById('jobs');
 document.getElementById('jcount').textContent='('+ALLJ.length+')';
-function showJ(f){jl.innerHTML=ALLJ.filter(j=>f==='Todas'||j.p===f).map(j=>`<a class="job" href="${j.u}" target="_blank" rel="noopener sponsored"><span class="who">${j.p}</span><b>${j.t}</b><span class="row"><span>${j.pay?j.pay+' · anunciado':'Remoto'}</span><span class="go">Aplicar →</span></span></a>`).join('');
+document.getElementById('ctaVac').textContent='Ver las '+ALLJ.length+' vacantes abiertas ↓';
+function showJ(f){jl.innerHTML=ALLJ.filter(j=>f==='Todas'||j.p===f).map(j=>`<a class="job" href="${j.u}" target="_blank" rel="noopener sponsored" data-gc="aplicar/vacante/${slug(j.p)}/${slug(j.t)}">${j.easy?'<span class="easy">Ideal para empezar</span>':''}<span class="who">${j.p}</span><b>${j.t}</b><span class="row"><span>${j.pay?j.pay+' · anunciado':'Remoto'}</span><span class="go">Aplicar →</span></span></a>`).join('');
  [...tabs.children].forEach(b=>b.classList.toggle('on',b.dataset.f===f));}
 ['Todas',...new Set(ALLJ.map(j=>j.p))].forEach(f=>{const b=document.createElement('button');b.className='tab';b.dataset.f=f;b.textContent=f;b.onclick=()=>showJ(f);tabs.appendChild(b)});
 showJ('Todas');
