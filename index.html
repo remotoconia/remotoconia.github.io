@@ -166,10 +166,13 @@ const PLATFORMS = [
 ];
 // ====================================
 
-function slug(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+function slug(x){return x.replace(/#/g,'sharp').replace(/\+/g,'plus').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 // GoatCounter: cuenta cada clic en "Aplicar" como evento (no solo visitas)
-document.addEventListener('click',e=>{const a=e.target.closest('[data-gc]'); if(!a||!window.goatcounter||!window.goatcounter.count) return;
-  window.goatcounter.count({path:a.dataset.gc, title:a.textContent.trim().slice(0,80), event:true});});
+function gcHit(e){const a=e.target.closest('[data-gc]'); if(!a||!window.goatcounter||!window.goatcounter.count) return;
+  if(e.type==='auxclick'&&e.button!==1) return;
+  const t=(a.querySelector('b')||a).textContent.trim().slice(0,80);
+  window.goatcounter.count({path:a.dataset.gc, title:t, event:true});}
+document.addEventListener('click',gcHit); document.addEventListener('auxclick',gcHit);
 const grid=document.getElementById('grid');
 PLATFORMS.forEach(p=>{
   const c=document.createElement('article'); c.className='card'+(p.top?' top':'');
